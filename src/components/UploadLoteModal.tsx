@@ -30,6 +30,11 @@ export default function UploadLoteModal({ onSuccess }: { onSuccess?: () => void 
   const [clientes, setClientes] = useState<Array<any>>([]);
   const [perfis, setPerfis] = useState<Array<any>>([]);
 
+  // Debug: log quando o estado open mudar
+  useEffect(() => {
+    console.log('Modal open state:', open);
+  }, [open]);
+
   const { register, handleSubmit, setValue, watch, formState: { errors } } = useForm<FormValues>({
     resolver: zodResolver(schema),
     defaultValues: {
@@ -118,14 +123,14 @@ export default function UploadLoteModal({ onSuccess }: { onSuccess?: () => void 
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button>
-          <svg xmlns="http://www.w3.org/2000/svg" className="mr-2 h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4"/></svg>
-          Novo Lote
-        </Button>
-      </DialogTrigger>
-      <DialogContent>
+    <>
+      <Button type="button" onClick={() => setOpen(true)}>
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4"/></svg>
+        Novo Lote
+      </Button>
+      
+      <Dialog open={open} onOpenChange={setOpen}>
+      <DialogContent className="z-[100]">
         <DialogHeader>
           <DialogTitle>Novo Lote</DialogTitle>
           <DialogDescription>Preencha as informações do lote e envie o arquivo PCL (opcional).</DialogDescription>
@@ -172,14 +177,17 @@ export default function UploadLoteModal({ onSuccess }: { onSuccess?: () => void 
           </div>
 
           <DialogFooter>
+            <Button type="button" variant="ghost" onClick={() => setOpen(false)}>
+              Fechar
+            </Button>
             <Button type="submit" disabled={isSubmitting}>
               {isSubmitting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
               Enviar Lote
             </Button>
-            <Button variant="ghost" onClick={() => setOpen(false)}>Fechar</Button>
           </DialogFooter>
         </form>
       </DialogContent>
     </Dialog>
+    </>
   );
 }
